@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookTravel — Zambia Bus Booking</title>
+<style>
+:root{--ink:#10221b;--muted:#6d7b75;--bg:#f5f8f6;--card:#fff;--brand:#087f5b;--brand2:#0b6b4d;--line:#e4ebe7;--danger:#c92a2a;--shadow:0 18px 50px rgba(16,34,27,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{background:linear-gradient(135deg,#062d20,#087f5b);color:#fff;padding:24px 18px 38px}.nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:900;font-size:25px;letter-spacing:-1px}.tag{font-size:12px;opacity:.8}.nav button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:9px 14px}.hero{max-width:980px;margin:38px auto 0}.hero h1{font-size:clamp(32px,7vw,58px);line-height:1;margin:0 0 12px;letter-spacing:-2px}.hero p{margin:0;opacity:.85;max-width:540px}.search{max-width:980px;margin:-26px auto 0;padding:0 18px;position:relative}.searchbox{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px}.field{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fff}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.field input,.field select{width:100%;border:0;outline:0;background:transparent;color:var(--ink)}.primary{border:0;background:var(--brand);color:#fff;border-radius:13px;padding:0 22px;font-weight:800}.main{max-width:980px;margin:34px auto;padding:0 18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sectionhead h2{margin:0;font-size:20px}.sub{color:var(--muted);font-size:13px}.results{display:grid;gap:14px}.bus{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 25px rgba(16,34,27,.04)}.busrow{display:flex;gap:15px;align-items:center;justify-content:space-between}.operator{font-weight:800}.route{display:flex;gap:15px;align-items:center;margin:18px 0}.time{font-size:21px;font-weight:900}.arrow{color:var(--muted)}.price{text-align:right}.price strong{font-size:22px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.pill{background:#eef7f3;color:var(--brand2);padding:6px 9px;border-radius:999px}.bookbtn{margin-top:15px;width:100%;height:46px;border:0;background:var(--brand);color:#fff;border-radius:12px;font-weight:800}.empty{padding:30px;text-align:center;color:var(--muted)}.hidden{display:none!important}.panel{max-width:760px;margin:32px auto;padding:0 18px}.back{border:0;background:none;color:var(--brand2);font-weight:800;padding:0;margin-bottom:18px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.card h2{margin-top:0}.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:330px;margin:22px auto}.seat{height:44px;border:1px solid #b9c9c2;background:#fff;border-radius:9px;font-weight:800}.seat.selected{background:var(--brand);color:#fff;border-color:var(--brand)}.seat.taken{background:#e9eeec;color:#9aa8a2;border-color:#e0e7e3;cursor:not-allowed}.form{display:grid;gap:12px;margin-top:18px}.form input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;outline:0}.summary{background:#f6faf8;border-radius:14px;padding:15px;margin-top:16px}.summary div{display:flex;justify-content:space-between;margin:7px 0}.ticket{border:2px dashed #b9d8cc;background:#fff;border-radius:20px;padding:22px;position:relative}.ticket .brand{color:var(--brand);font-weight:900;font-size:20px}.ticketgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.label{font-size:11px;color:var(--muted)}.value{font-weight:800;margin-top:3px}.qr{width:130px;height:130px;margin:12px auto;background:repeating-linear-gradient(45deg,#111 0 4px,#fff 4px 8px);border:8px solid #fff;outline:1px solid #ddd}.notice{padding:12px 14px;background:#fff7df;border:1px solid #f2dfaa;border-radius:12px;color:#755d19;font-size:13px;margin-bottom:15px}.footer{max-width:980px;margin:50px auto;padding:20px 18px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:720px){.searchbox{grid-template-columns:1fr 1fr}.searchbox .primary{height:48px;grid-column:1/-1}.busrow{align-items:flex-start}.route{margin:15px 0}.ticketgrid{grid-template-columns:1fr}.hero{margin-top:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<nav class="nav"><div><div class="logo">BookTravel</div><div class="tag">Your journey. One place.</div></div><button onclick="showHome()">Home</button></nav>
+<div class="hero"><h1>Book your journey.</h1><p>Find intercity buses, choose your seat and keep your ticket on your phone.</p></div>
+</header>
+
+<section class="search">
+<div class="searchbox">
+<div class="field"><label>FROM</label><select id="from"><option>Mongu</option><option>Lusaka</option><option>Livingstone</option><option>Senanga</option><option>Sesheke</option></select></div>
+<div class="field"><label>TO</label><select id="to"><option>Lusaka</option><option>Livingstone</option><option>Mongu</option><option>Senanga</option><option>Sesheke</option></select></div>
+<div class="field"><label>TRAVEL DATE</label><input id="date" type="date"></div>
+<button class="primary" onclick="searchBuses()">Search buses</button>
+</div>
+</section>
+
+<main id="home" class="main">
+<div class="sectionhead"><div><h2>Popular routes</h2><div class="sub">Demo inventory for the BookTravel MVP</div></div></div>
+<div id="results" class="results"></div>
+</main>
+
+<section id="booking" class="panel hidden"></section>
+<section id="ticket" class="panel hidden"></section>
+
+<footer class="footer">BookTravel MVP • Demo only — payments and live operator inventory are not connected yet.</footer>
+</div>
+
+<script>
+const demoBuses=[
+{id:1,operator:"Western Star Coaches",from:"Mongu",to:"Lusaka",dep:"06:00",arr:"15:30",price:280,seats:32,amenities:["AC","Luggage","Wi‑Fi"],bookedSeats:[2,7,14,21]},
+{id:2,operator:"Mongu Express",from:"Mongu",to:"Lusaka",dep:"07:30",arr:"17:00",price:250,seats:18,amenities:["Luggage","USB"],bookedSeats:[1,3,8,12]},
+{id:3,operator:"Barotse Link",from:"Mongu",to:"Livingstone",dep:"08:00",arr:"16:30",price:300,seats:25,amenities:["AC","Luggage"],bookedSeats:[5,10,17]},
+{id:4,operator:"Zambezi Coaches",from:"Lusaka",to:"Livingstone",dep:"06:30",arr:"12:30",price:220,seats:21,amenities:["AC","Luggage"],bookedSeats:[2,9,15]},
+{id:5,operator:"Western Star Coaches",from:"Livingstone",to:"Mongu",dep:"05:45",arr:"14:30",price:300,seats:19,amenities:["AC","Luggage"],bookedSeats:[4,11,18]},
+{id:6,operator:"Mongu Express",from:"Lusaka",to:"Mongu",dep:"07:00",arr:"16:30",price:250,seats:16,amenities:["Luggage","USB"],bookedSeats:[1,6,13]}
+];
+let buses=[...demoBuses],selectedBus=null,selectedSeat=null;
+function showHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('booking').classList.add('hidden');document.getElementById('ticket').classList.add('hidden');window.scrollTo(0,0)}
+async function loadTrips(){try{const r=await fetch('/api/trips');if(!r.ok)throw new Error('API');const trips=await r.json();buses=[...demoBuses,...trips]}catch(e){buses=[...demoBuses]}}
+async function searchBuses(){
+ await loadTrips();
+ const from=document.getElementById('from').value,to=document.getElementById('to').value,date=document.getElementById('date').value;
+ const found=buses.filter(b=>b.from===from&&b.to===to&&(!b.date||b.date===date));
+ const box=document.getElementById('results');
+ box.innerHTML=found.length?found.map(b=>{
+  const booked=(b.bookedSeats||[]).length,available=Math.max(0,Number(b.seats)-booked);
+  return `<article class="bus"><div class="busrow"><div><div class="operator">${escapeHtml(b.operator)}</div><div class="sub">${available} seats available</div></div><div class="price"><div class="sub">from</div><strong>K${b.price}</strong></div></div>
+ <div class="route"><div><div class="sub">${escapeHtml(b.from)}</div><div class="time">${escapeHtml(b.dep)}</div></div><div class="arrow">→</div><div><div class="sub">${escapeHtml(b.to)}</div><div class="time">${escapeHtml(b.arr)}</div></div></div>
+ <div class="meta">${(b.amenities||[]).map(x=>`<span class="pill">${escapeHtml(x)}</span>`).join('')}</div>
+ <button class="bookbtn" onclick="openBooking('${String(b.id).replace(/'/g,"\\'")}')">Choose seat</button></article>`
+ }).join(''):`<div class="empty">No buses found for this route and date yet.<br><br>Try Mongu → Lusaka or Mongu → Livingstone.</div>`;
+}
+function openBooking(id){
+ selectedBus=buses.find(b=>String(b.id)===String(id));selectedSeat=null;if(!selectedBus)return;
+ document.getElementById('home').classList.add('hidden');const p=document.getElementById('booking');p.classList.remove('hidden');
+ const booked=selectedBus.bookedSeats||[],available=Number(selectedBus.seats)-booked.length;
+ p.innerHTML=`<button class="back" onclick="showHome()">← Back to buses</button>
+ <div class="card"><div class="sub">${escapeHtml(selectedBus.from)} → ${escapeHtml(selectedBus.to)}</div><h2>${escapeHtml(selectedBus.operator)}</h2>
+ <div class="meta"><span class="pill">${escapeHtml(selectedBus.dep)} departure</span><span class="pill">K${selectedBus.price}</span><span class="pill">${available} available</span></div>
+ <h3>Choose your seat</h3><div class="seats">${Array.from({length:Number(selectedBus.seats)},(_,i)=>i+1).map(n=>`<button class="seat ${booked.includes(n)?'taken':''}" ${booked.includes(n)?'disabled':''} onclick="selectSeat(${n})">${n}</button>`).join('')}</div>
+ <div id="seatmsg" class="notice">Select an available seat to continue.</div><button class="bookbtn" onclick="continueBooking()">Continue</button></div>`;
+ window.scrollTo(0,0);
+}
+function selectSeat(n){selectedSeat=n;document.querySelectorAll('.seat').forEach(x=>x.classList.remove('selected'));event.target.classList.add('selected');document.getElementById('seatmsg').textContent=`Seat ${n} selected. Continue to passenger details.`}
+function continueBooking(){if(!selectedSeat){alert('Please select an available seat.');return}const p=document.getElementById('booking');p.innerHTML=`<button class="back" onclick="openBooking('${String(selectedBus.id).replace(/'/g,"\\'")}')">← Back</button><div class="card"><div class="sub">Passenger details</div><h2>Complete your booking</h2><div class="form"><input id="name" placeholder="Full name"><input id="phone" placeholder="Phone number e.g. 097XXXXXXX"></div><div class="summary"><div><span>Bus fare</span><strong>K${selectedBus.price}</strong></div><div><span>Booking fee</span><strong>K10</strong></div><div><span>Total</span><strong>K${selectedBus.price+10}</strong></div></div><button class="bookbtn" onclick="confirmBooking()">Pay K${selectedBus.price+10}</button></div>`}
+async function confirmBooking(){
+ const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();if(!name||!phone){alert('Enter your name and phone number.');return}
+ if(String(selectedBus.id).startsWith('BT-')){
+  try{const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tripId:selectedBus.id,name,phone,seat:selectedSeat})});if(r.status===409){alert('That seat has already been booked. Please choose another seat.');await openBooking(selectedBus.id);return}if(!r.ok)throw new Error('Booking failed');const data=await r.json();selectedBus=data.trip;showTicket(data.booking.id,name,data.booking.seat)}catch(e){alert('Booking could not be completed. Please try again.');return}
+ }else{showTicket('BT-'+Math.floor(100000+Math.random()*900000),name,selectedSeat)}
+}
+function showTicket(id,name,seat){document.getElementById('booking').classList.add('hidden');const t=document.getElementById('ticket');t.classList.remove('hidden');t.innerHTML=`<button class="back" onclick="showHome()">← Book another journey</button><div class="ticket"><div class="brand">BOOKTRAVEL</div><div class="sub">BOOKING CONFIRMED</div><div class="ticketgrid"><div><div class="label">PASSENGER</div><div class="value">${escapeHtml(name)}</div></div><div><div class="label">BOOKING ID</div><div class="value">${escapeHtml(id)}</div></div><div><div class="label">ROUTE</div><div class="value">${escapeHtml(selectedBus.from)} → ${escapeHtml(selectedBus.to)}</div></div><div><div class="label">SEAT</div><div class="value">${seat}</div></div><div><div class="label">DEPARTURE</div><div class="value">${escapeHtml(selectedBus.dep)}</div></div><div><div class="label">TOTAL PAID</div><div class="value">K${selectedBus.price+10}</div></div></div><div class="qr"></div><div class="notice">Booking recorded in BookTravel. Payment and QR scanning will be connected in the production version.</div><button class="bookbtn" onclick="window.print()">Save / Print ticket</button></div>`;window.scrollTo(0,0)}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);searchBuses();
+</script>
+</body>
+</html>
