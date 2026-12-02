@@ -124,7 +124,7 @@ function createServer(cfg) {
         return send(res, 201, pub(trip));
       }
 
-      if (m === 'POST' && p === '/api/bookings') {
+      if (m === 'POST' && p === '/api/bookings') {const ip = ipOf(req), now = Date.now(), L = ((global.bookLog = global.bookLog || new Map()).get(ip) || []).filter(t => now - t < 3600e3); if (L.length >= 10) throw fail(429, 'Too many bookings from this connection. Try again in an hour.'); L.push(now); global.bookLog.set(ip, L);
         const b = await body(req);                       // read the body FIRST; everything below is synchronous, so no two bookings can interleave
         const trip = tripOf(b.tripId); if (!trip) throw fail(404, 'Trip not found.');
         const name = String(b.name || '').trim().slice(0, 80), phone = phoneOf(b.phone), seat = Number(b.seat);
