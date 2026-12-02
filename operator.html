@@ -212,6 +212,6 @@ button{font:inherit;cursor:pointer}.app{display:flex;min-height:100vh}
  const link=[...document.querySelectorAll('.link')].find(b=>/View bookings/.test(b.textContent));if(link)link.addEventListener('click',openBookings);
  load();setInterval(load,60000);
 })();
-</script>
+</script><script>(function(){const d=document.getElementById('btDate'),i=document.querySelector('#btTripModal #btDate');if(d&&i&&d!==i)Object.defineProperty(d,'value',{get:()=>i.value,set:v=>{i.value=v}});})();</script>
 </body>
 </html>
