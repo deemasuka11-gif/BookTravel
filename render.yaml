@@ -5,3 +5,12 @@ services:
     buildCommand: npm install
     startCommand: npm start
     plan: free
+    envVars:
+      - key: OPERATOR_PASSWORD
+        sync: false
+      - key: OPERATOR_USER
+        value: Dee Masuka
+      - key: OPERATOR_NAME
+        value: Mongu Express
+      - key: SESSION_SECRET
+        generateValue: true

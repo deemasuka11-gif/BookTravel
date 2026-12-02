@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookTravel — Operator login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f5f8f6;color:#10221b}
+.card{width:min(400px,100%);background:#fff;border:1px solid #e4ebe7;border-radius:20px;padding:28px;box-shadow:0 18px 50px rgba(16,34,27,.08)}
+.logo{font-weight:900;font-size:25px;letter-spacing:-1px;color:#0b5d43}.logo span{color:#087f5b}
+h1{font-size:22px;margin:18px 0 4px}.sub{color:#6d7b75;font-size:13px;margin-bottom:8px}
+label{display:block;font-size:12px;font-weight:700;color:#53645d;margin:14px 0 6px}
+input{width:100%;border:1px solid #e4ebe7;border-radius:11px;padding:12px;font:inherit;outline:0}input:focus{border-color:#0b5d43}
+button{width:100%;margin-top:20px;height:46px;border:0;border-radius:12px;background:#0b5d43;color:#fff;font:inherit;font-weight:800;cursor:pointer}button:disabled{opacity:.6}
+.err{color:#b3261e;font-size:13px;margin-top:12px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Book<span>Travel</span></div>
+  <h1>Operator login</h1>
+  <div class="sub">Sign in to manage trips and bookings.</div>
+  <form id="f">
+    <label for="u">USERNAME</label><input id="u" name="username" autocomplete="username" required>
+    <label for="p">PASSWORD</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+    <div id="err" class="err"></div>
+    <button id="go" type="submit">Log in</button>
+  </form>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const go=document.getElementById('go'),err=document.getElementById('err');
+  go.disabled=true;go.textContent='Signing in...';err.textContent='';
+  try{
+    const r=await fetch('/api/operator/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('u').value,password:document.getElementById('p').value})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok){location.reload();return}
+    err.textContent=d.error||'Login failed. Please try again.';
+  }catch(x){err.textContent='Could not reach the server. Please try again.'}
+  go.disabled=false;go.textContent='Log in';
+});
+</script>
+</body>
+</html>

@@ -42,38 +42,35 @@ button{font:inherit;cursor:pointer}.app{display:flex;min-height:100vh}
 <header class="top">
   <div>
     <div class="eyebrow">OPERATOR PORTAL</div>
-    <div class="title">Good morning, Mongu Express</div>
-    <div class="sub">Tuesday, 1 December 2026 · Here's what's happening with your business today.</div>
+    <div class="title" id="btTitle">Welcome</div>
+    <div class="sub" id="btDate"> </div>
   </div>
-  <div class="top-actions"><button class="btn">Export</button><button class="btn primary">+ New Trip</button></div>
+  <div class="top-actions"><button class="btn" id="btExport">Export</button><button class="btn" id="btLogout">Log out</button><button class="btn primary">+ New Trip</button></div>
 </header>
 
 <section class="grid4">
-  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Today's bookings</span><div class="icon">BK</div></div><div class="value">84</div><div class="trend">↑ 12.5% <span>vs yesterday</span></div></div>
-  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Seats sold</span><div class="icon">SE</div></div><div class="value">267</div><div class="trend">↑ 8.2% <span>this week</span></div></div>
-  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Revenue</span><div class="icon">ZM</div></div><div class="value">K42,680</div><div class="trend">↑ 15.8% <span>this month</span></div></div>
-  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Active trips</span><div class="icon">TR</div></div><div class="value">18</div><div class="trend">6 <span>departing today</span></div></div>
+  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Today's bookings</span><div class="icon">BK</div></div><div class="value" id="kBook">–</div><div class="trend" id="kBookT"> </div></div>
+  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Seats sold</span><div class="icon">SE</div></div><div class="value" id="kSeats">–</div><div class="trend" id="kSeatsT"> </div></div>
+  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Revenue</span><div class="icon">ZM</div></div><div class="value" id="kRev">–</div><div class="trend" id="kRevT"> </div></div>
+  <div class="card kpi"><div class="kpi-top"><span class="kpi-label">Active trips</span><div class="icon">TR</div></div><div class="value" id="kTrips">–</div><div class="trend" id="kTripsT"> </div></div>
 </section>
 
 <section class="two">
 <div class="card section">
   <div class="section-head"><div class="section-title">Today's departures</div><button class="link">View all trips →</button></div>
-  <div class="departure"><div><div class="route">Mongu → Lusaka</div><div class="meta">07:30 · 2 coaches · BT-104</div></div><div><div class="occupancy"><div class="bar" style="width:86%"></div></div><div class="meta">43 of 50 seats</div></div><div class="percent">86%</div><span class="status">On time</span></div>
-  <div class="departure"><div><div class="route">Mongu → Livingstone</div><div class="meta">09:00 · 1 coach · BT-118</div></div><div><div class="occupancy"><div class="bar" style="width:72%"></div></div><div class="meta">36 of 50 seats</div></div><div class="percent">72%</div><span class="status">On time</span></div>
-  <div class="departure"><div><div class="route">Lusaka → Mongu</div><div class="meta">13:30 · 2 coaches · BT-121</div></div><div><div class="occupancy"><div class="bar" style="width:58%"></div></div><div class="meta">29 of 50 seats</div></div><div class="percent">58%</div><span class="status warn">Boarding soon</span></div>
-  <div class="departure"><div><div class="route">Mongu → Lusaka</div><div class="meta">18:00 · 1 coach · BT-126</div></div><div><div class="occupancy"><div class="bar" style="width:44%"></div></div><div class="meta">22 of 50 seats</div></div><div class="percent">44%</div><span class="status">Open</span></div>
+  <div id="btDepartures"></div>
 </div>
 
 <div class="card section">
   <div class="section-head"><div class="section-title">Weekly revenue</div><button class="link">This week</button></div>
   <div class="chart"><div class="bars">
-    <div class="barcol"><div class="barfill" style="height:38%"></div><div class="day">Mon</div></div>
-    <div class="barcol"><div class="barfill" style="height:52%"></div><div class="day">Tue</div></div>
-    <div class="barcol"><div class="barfill" style="height:67%"></div><div class="day">Wed</div></div>
-    <div class="barcol"><div class="barfill" style="height:45%"></div><div class="day">Thu</div></div>
-    <div class="barcol"><div class="barfill active" style="height:82%"></div><div class="day">Fri</div></div>
-    <div class="barcol"><div class="barfill" style="height:61%"></div><div class="day">Sat</div></div>
-    <div class="barcol"><div class="barfill" style="height:73%"></div><div class="day">Sun</div></div>
+    <div class="barcol"><div class="barfill" style="height:4%"></div><div class="day">Mon</div></div>
+    <div class="barcol"><div class="barfill" style="height:4%"></div><div class="day">Tue</div></div>
+    <div class="barcol"><div class="barfill" style="height:4%"></div><div class="day">Wed</div></div>
+    <div class="barcol"><div class="barfill" style="height:4%"></div><div class="day">Thu</div></div>
+    <div class="barcol"><div class="barfill" style="height:4%"></div><div class="day">Fri</div></div>
+    <div class="barcol"><div class="barfill" style="height:4%"></div><div class="day">Sat</div></div>
+    <div class="barcol"><div class="barfill" style="height:4%"></div><div class="day">Sun</div></div>
   </div></div>
 </div>
 </section>
@@ -81,23 +78,19 @@ button{font:inherit;cursor:pointer}.app{display:flex;min-height:100vh}
 <section class="two">
 <div class="card section">
   <div class="section-head"><div class="section-title">Recent bookings</div><button class="link">View bookings →</button></div>
-  <div class="list">
-    <div class="item"><div><div class="person">Martha K.</div><div class="small">Mongu → Lusaka · Seat 14A · #BT8241</div></div><div class="money">K250</div></div>
-    <div class="item"><div><div class="person">Brian M.</div><div class="small">Mongu → Livingstone · Seat 08B · #BT8239</div></div><div class="money">K220</div></div>
-    <div class="item"><div><div class="person">Esther N.</div><div class="small">Mongu → Lusaka · Seat 22C · #BT8237</div></div><div class="money">K250</div></div>
-    <div class="item"><div><div class="person">John S.</div><div class="small">Lusaka → Mongu · Seat 17A · #BT8234</div></div><div class="money">K250</div></div>
+  <div class="list" id="btRecent">
   </div>
 </div>
 
 <div class="card section">
   <div class="section-head"><div class="section-title">Fleet status</div><button class="link">Manage fleet →</button></div>
   <div class="fleet">
-    <div class="fleetbox"><div class="fleetnum">12</div><div class="fleetlabel">Total buses</div></div>
-    <div class="fleetbox"><div class="fleetnum">9</div><div class="fleetlabel">On route</div></div>
-    <div class="fleetbox"><div class="fleetnum">2</div><div class="fleetlabel">Available</div></div>
+    <div class="fleetbox"><div class="fleetnum" id="fTotal">–</div><div class="fleetlabel">Total buses</div></div>
+    <div class="fleetbox"><div class="fleetnum" id="fOut">–</div><div class="fleetlabel">On route</div></div>
+    <div class="fleetbox"><div class="fleetnum" id="fFree">–</div><div class="fleetlabel">Available</div></div>
   </div>
   <div style="margin-top:18px;padding:15px;background:#f7faf9;border-radius:12px;font-size:13px">
-    <b>1 bus needs attention</b><br><span class="small">BT-109 · Service due in 3 days</span>
+    <b>No service alerts</b><br><span class="small">Service tracking is not set up yet.</span>
   </div>
 </div>
 </section>
@@ -134,27 +127,26 @@ button{font:inherit;cursor:pointer}.app{display:flex;min-height:100vh}
  const $=id=>document.getElementById(id);
  function localTrips(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
  function saveLocal(a){localStorage.setItem(KEY,JSON.stringify(a))}
- function today(){return new Date().toISOString().slice(0,10)}
+ function today(){return new Date().toLocaleDateString('en-CA')}
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
  window.btOpenModal=function(){ $('btTripModal').classList.add('open'); $('btTripModal').setAttribute('aria-hidden','false'); if(!$('btDate').value)$('btDate').value=today(); }
  window.btCloseModal=function(){ $('btTripModal').classList.remove('open'); $('btTripModal').setAttribute('aria-hidden','true'); $('btError').style.display='none'; }
  window.btCreateTrip=async function(){
-  const data={from:$('btFrom').value.trim(),to:$('btTo').value.trim(),date:$('btDate').value,dep:$('btDep').value,arr:$('btArr').value,price:Number($('btPrice').value),busReg:$('btReg').value.trim(),seats:Number($('btSeats').value),operator:'Mongu Express'};
+  const data={from:$('btFrom').value.trim(),to:$('btTo').value.trim(),date:$('btDate').value,dep:$('btDep').value,arr:$('btArr').value,price:Number($('btPrice').value),busReg:$('btReg').value.trim(),seats:Number($('btSeats').value)};
   if(!data.from||!data.to||!data.date||!data.dep||!data.price||!data.busReg||!data.seats){$('btError').textContent='Please complete all required fields.';$('btError').style.display='block';return}
   const btn=document.querySelector('.bt-save');btn.disabled=true;btn.textContent='Saving...';
   try{
    const r=await fetch('/api/trips',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-   if(!r.ok)throw new Error('API error');
-   const trip=await r.json(); btCloseModal(); alert('Trip created successfully.'); btRefreshDashboard();
+   if(r.status===401){location.reload();return}
+   const trip=await r.json();if(!r.ok)throw Object.assign(new Error(trip.error||'API error'),{api:1}); btCloseModal(); alert('Trip created successfully.'); btRefreshDashboard();
   }catch(e){
-   $('btError').textContent='Could not connect to BookTravel server. Please try again.';$('btError').style.display='block';
+   $('btError').textContent=e.api?e.message:'Could not connect to BookTravel server. Please try again.';$('btError').style.display='block';
   }finally{btn.disabled=false;btn.textContent='Create trip'}
  }
  window.btOpenTrips=async function(){
   $('btTripsList').style.display='flex'; let trips=[];
   try{const r=await fetch('/api/trips');if(r.ok)trips=await r.json()}catch(e){}
-  if(!trips.length)trips=localTrips();
-  $('btTripsContent').innerHTML=trips.length?trips.map(t=>`<div class="bt-triprow"><div><div class="bt-triproute">${esc(t.from)} → ${esc(t.to)}</div><div class="bt-small">${esc(t.date)} · ${esc(t.dep)}${t.arr?' – '+esc(t.arr):''} · Bus ${esc(t.busReg)}</div></div><strong>K${esc(t.price)}</strong></div>`).join(''):'<div class="bt-muted">No trips have been created yet.</div>';
+  $('btTripsContent').innerHTML=trips.length?trips.map(t=>`<div class="bt-triprow"><div><div class="bt-triproute">${esc(t.from)} → ${esc(t.to)}</div><div class="bt-small">${esc(t.date)} · ${esc(t.dep)}${t.arr?' – '+esc(t.arr):''} · Bus ${esc(t.busReg)}</div></div><strong>K${esc(t.price)}<div class="bt-small">${(t.bookedSeats||[]).length}/${esc(t.seats)} seats booked</div></strong></div>`).join(''):'<div class="bt-muted">No trips have been created yet.</div>';
  }
  window.btCloseTrips=function(){$('btTripsList').style.display='none'}
  function btRefreshDashboard(){
@@ -168,6 +160,57 @@ button{font:inherit;cursor:pointer}.app{display:flex;min-height:100vh}
   const tripsNav=[...document.querySelectorAll('.nav button')].find(b=>b.textContent.trim()==='Trips'); if(tripsNav)tripsNav.addEventListener('click',btOpenTrips);
   btRefreshDashboard();
  });
+})();
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+ const K=n=>'K'+Number(n||0).toLocaleString('en-US');
+ async function api(url,opt){const r=await fetch(url,opt);if(r.status===401){location.reload();throw new Error('auth')}if(!r.ok)throw new Error('API');return r.json()}
+ let bookings=[];
+ function paint(s){
+  const h=new Date().getHours();
+  $('btTitle').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', '+s.operator;
+  $('btDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · Here\'s what\'s happening with your business today.';
+  $('kBook').textContent=s.todayBookings;$('kBookT').innerHTML=s.yesterdayBookings+' <span>yesterday</span>';
+  $('kSeats').textContent=s.seatsSold;$('kSeatsT').innerHTML='of '+s.seatsOffered+' <span>seats on sale</span>';
+  $('kRev').textContent=K(s.revenueMonth);$('kRevT').innerHTML='<span>fares booked this month</span>';
+  $('kTrips').textContent=s.activeTrips;$('kTripsT').innerHTML=s.departingToday+' <span>departing today</span>';
+  $('btDepartures').innerHTML=s.departures.length?s.departures.map(d=>`<div class="departure"><div><div class="route">${esc(d.from)} → ${esc(d.to)}</div><div class="meta">${esc(d.dep)} · ${esc(d.busReg)} · ${esc(d.id)}</div></div><div><div class="occupancy"><div class="bar" style="width:${d.percent}%"></div></div><div class="meta">${d.booked} of ${d.seats} seats</div></div><div class="percent">${d.percent}%</div><span class="status${d.status==='Boarding soon'?' warn':''}">${esc(d.status)}</span></div>`).join(''):'<div class="small" style="padding:18px 0">No departures today. Use “+ New Trip” to add one.</div>';
+  const max=Math.max(1,...s.weekly.map(w=>w.revenue));
+  document.querySelectorAll('.barcol').forEach((c,i)=>{const w=s.weekly[i];if(!w)return;const f=c.querySelector('.barfill');f.style.height=Math.max(4,Math.round(w.revenue/max*100))+'%';f.classList.toggle('active',i===6);f.title=K(w.revenue);c.querySelector('.day').textContent=w.day});
+  $('btRecent').innerHTML=s.recent.length?s.recent.map(b=>`<div class="item"><div><div class="person">${esc(b.name)}</div><div class="small">${esc(b.from)} → ${esc(b.to)} · Seat ${esc(b.seat)} · #${esc(b.id)}</div></div><div class="money">${K(b.fare)}</div></div>`).join(''):'<div class="small" style="padding:14px 0">No bookings yet.</div>';
+  $('fTotal').textContent=s.fleet.total;$('fOut').textContent=s.fleet.onRoute;$('fFree').textContent=s.fleet.available;
+ }
+ async function load(){try{paint(await api('/api/operator/stats'))}catch(e){}}
+ window.btRefreshDashboard=load;
+
+ // bookings list
+ const ov=document.createElement('div');ov.id='btBookings';ov.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:10000;align-items:center;justify-content:center;padding:20px';
+ ov.innerHTML='<div class="bt-listbox"><button class="bt-close" id="btBkClose">×</button><h2>Bookings</h2><div class="bt-muted">Every booking made by passengers.</div><div class="bt-field full" style="margin-bottom:10px"><input id="btBkSearch" placeholder="Search name, phone, booking ID or route"></div><div id="btBkContent"></div></div>';
+ document.body.appendChild(ov);
+ function listBookings(){
+  const q=$('btBkSearch').value.trim().toLowerCase();
+  const rows=bookings.filter(b=>!q||[b.name,b.phone,b.id,b.from,b.to].join(' ').toLowerCase().includes(q));
+  $('btBkContent').innerHTML=rows.length?rows.map(b=>`<div class="bt-triprow"><div><div class="bt-triproute">${esc(b.name)} · Seat ${esc(b.seat)}</div><div class="bt-small"><a href="tel:${esc(b.phone)}">${esc(b.phone)}</a> · ${esc(b.from)} → ${esc(b.to)} · ${esc(b.date)} ${esc(b.dep)} · Bus ${esc(b.busReg)}</div><div class="bt-small">#${esc(b.id)} · booked ${esc(new Date(b.createdAt).toLocaleString('en-GB'))}</div></div><strong>${K(b.total)}</strong></div>`).join(''):'<div class="bt-muted">'+(bookings.length?'No bookings match your search.':'No bookings yet.')+'</div>';
+ }
+ async function openBookings(){ov.style.display='flex';try{bookings=await api('/api/operator/bookings');listBookings()}catch(e){}}
+ $('btBkSearch').addEventListener('input',listBookings);$('btBkClose').addEventListener('click',()=>{ov.style.display='none'});
+
+ // export (CSV; cells that start with = + - @ are neutralised so spreadsheets cannot run them as formulas)
+ const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+ async function exportCsv(){
+  try{bookings=await api('/api/operator/bookings')}catch(e){return}
+  const head=['Booking ID','Passenger','Phone','From','To','Travel date','Departure','Bus','Seat','Fare','Fee','Total','Booked at'];
+  const rows=bookings.map(b=>[b.id,b.name,b.phone,b.from,b.to,b.date,b.dep,b.busReg,b.seat,b.fare,b.fee,b.total,b.createdAt]);
+  const blob=new Blob([[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='booktravel-bookings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ }
+ $('btExport').addEventListener('click',exportCsv);
+ $('btLogout').addEventListener('click',async()=>{try{await fetch('/api/operator/logout',{method:'POST'})}finally{location.reload()}});
+ const nav=[...document.querySelectorAll('.nav button')].find(b=>b.textContent.trim()==='Bookings');if(nav)nav.addEventListener('click',openBookings);
+ const link=[...document.querySelectorAll('.link')].find(b=>/View bookings/.test(b.textContent));if(link)link.addEventListener('click',openBookings);
+ load();setInterval(load,60000);
 })();
 </script>
 </body>

@@ -28,14 +28,14 @@ button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.to
 </section>
 
 <main id="home" class="main">
-<div class="sectionhead"><div><h2>Popular routes</h2><div class="sub">Demo inventory for the BookTravel MVP</div></div></div>
+<div class="sectionhead"><div><h2>Popular routes</h2><div class="sub">Choose your route and date, then search.</div></div></div>
 <div id="results" class="results"></div>
 </main>
 
 <section id="booking" class="panel hidden"></section>
 <section id="ticket" class="panel hidden"></section>
 
-<footer class="footer">BookTravel MVP • Demo only — payments and live operator inventory are not connected yet.</footer>
+<footer class="footer">BookTravel MVP • Payments are not connected yet — no money is taken.</footer>
 </div>
 
 <script>
@@ -47,9 +47,10 @@ const demoBuses=[
 {id:5,operator:"Western Star Coaches",from:"Livingstone",to:"Mongu",dep:"05:45",arr:"14:30",price:300,seats:19,amenities:["AC","Luggage"],bookedSeats:[4,11,18]},
 {id:6,operator:"Mongu Express",from:"Lusaka",to:"Mongu",dep:"07:00",arr:"16:30",price:250,seats:16,amenities:["Luggage","USB"],bookedSeats:[1,6,13]}
 ];
-let buses=[...demoBuses],selectedBus=null,selectedSeat=null;
+const SHOW_DEMO_BUSES=false;
+let buses=[],selectedBus=null,selectedSeat=null;
 function showHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('booking').classList.add('hidden');document.getElementById('ticket').classList.add('hidden');window.scrollTo(0,0)}
-async function loadTrips(){try{const r=await fetch('/api/trips');if(!r.ok)throw new Error('API');const trips=await r.json();buses=[...demoBuses,...trips]}catch(e){buses=[...demoBuses]}}
+async function loadTrips(){try{const r=await fetch('/api/trips');if(!r.ok)throw new Error('API');const trips=await r.json();buses=[...(SHOW_DEMO_BUSES?demoBuses:[]),...trips]}catch(e){buses=SHOW_DEMO_BUSES?[...demoBuses]:[]}}
 async function searchBuses(){
  await loadTrips();
  const from=document.getElementById('from').value,to=document.getElementById('to').value,date=document.getElementById('date').value;
@@ -61,7 +62,7 @@ async function searchBuses(){
  <div class="route"><div><div class="sub">${escapeHtml(b.from)}</div><div class="time">${escapeHtml(b.dep)}</div></div><div class="arrow">→</div><div><div class="sub">${escapeHtml(b.to)}</div><div class="time">${escapeHtml(b.arr)}</div></div></div>
  <div class="meta">${(b.amenities||[]).map(x=>`<span class="pill">${escapeHtml(x)}</span>`).join('')}</div>
  <button class="bookbtn" onclick="openBooking('${String(b.id).replace(/'/g,"\\'")}')">Choose seat</button></article>`
- }).join(''):`<div class="empty">No buses found for this route and date yet.<br><br>Try Mongu → Lusaka or Mongu → Livingstone.</div>`;
+ }).join(''):`<div class="empty">No buses found for this route and date yet.<br><br>Try another date or route.</div>`;
 }
 function openBooking(id){
  selectedBus=buses.find(b=>String(b.id)===String(id));selectedSeat=null;if(!selectedBus)return;
@@ -75,16 +76,18 @@ function openBooking(id){
  window.scrollTo(0,0);
 }
 function selectSeat(n){selectedSeat=n;document.querySelectorAll('.seat').forEach(x=>x.classList.remove('selected'));event.target.classList.add('selected');document.getElementById('seatmsg').textContent=`Seat ${n} selected. Continue to passenger details.`}
-function continueBooking(){if(!selectedSeat){alert('Please select an available seat.');return}const p=document.getElementById('booking');p.innerHTML=`<button class="back" onclick="openBooking('${String(selectedBus.id).replace(/'/g,"\\'")}')">← Back</button><div class="card"><div class="sub">Passenger details</div><h2>Complete your booking</h2><div class="form"><input id="name" placeholder="Full name"><input id="phone" placeholder="Phone number e.g. 097XXXXXXX"></div><div class="summary"><div><span>Bus fare</span><strong>K${selectedBus.price}</strong></div><div><span>Booking fee</span><strong>K10</strong></div><div><span>Total</span><strong>K${selectedBus.price+10}</strong></div></div><button class="bookbtn" onclick="confirmBooking()">Pay K${selectedBus.price+10}</button></div>`}
+function continueBooking(){if(!selectedSeat){alert('Please select an available seat.');return}const p=document.getElementById('booking');p.innerHTML=`<button class="back" onclick="openBooking('${String(selectedBus.id).replace(/'/g,"\\'")}')">← Back</button><div class="card"><div class="sub">Passenger details</div><h2>Complete your booking</h2><div class="form"><input id="name" placeholder="Full name"><input id="phone" type="tel" inputmode="tel" placeholder="Phone number e.g. 097XXXXXXX"></div><div class="summary"><div><span>Bus fare</span><strong>K${selectedBus.price}</strong></div><div><span>Booking fee</span><strong>K${feeOf(selectedBus)}</strong></div><div><span>Total</span><strong>K${totalOf(selectedBus)}</strong></div></div><button class="bookbtn" onclick="confirmBooking()">Confirm booking · K${totalOf(selectedBus)}</button></div>`}
 async function confirmBooking(){
  const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();if(!name||!phone){alert('Enter your name and phone number.');return}
  if(String(selectedBus.id).startsWith('BT-')){
-  try{const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tripId:selectedBus.id,name,phone,seat:selectedSeat})});if(r.status===409){alert('That seat has already been booked. Please choose another seat.');await openBooking(selectedBus.id);return}if(!r.ok)throw new Error('Booking failed');const data=await r.json();selectedBus=data.trip;showTicket(data.booking.id,name,data.booking.seat)}catch(e){alert('Booking could not be completed. Please try again.');return}
+  try{const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tripId:selectedBus.id,name,phone,seat:selectedSeat})});if(r.status===409){alert('That seat has already been booked. Please choose another seat.');await loadTrips();openBooking(selectedBus.id);return}const data=await r.json();if(!r.ok){alert(data.error||'Booking could not be completed. Please try again.');return}selectedBus=data.trip;showTicket(data.booking.id,name,data.booking.seat)}catch(e){alert('Booking could not be completed. Please try again.');return}
  }else{showTicket('BT-'+Math.floor(100000+Math.random()*900000),name,selectedSeat)}
 }
-function showTicket(id,name,seat){document.getElementById('booking').classList.add('hidden');const t=document.getElementById('ticket');t.classList.remove('hidden');t.innerHTML=`<button class="back" onclick="showHome()">← Book another journey</button><div class="ticket"><div class="brand">BOOKTRAVEL</div><div class="sub">BOOKING CONFIRMED</div><div class="ticketgrid"><div><div class="label">PASSENGER</div><div class="value">${escapeHtml(name)}</div></div><div><div class="label">BOOKING ID</div><div class="value">${escapeHtml(id)}</div></div><div><div class="label">ROUTE</div><div class="value">${escapeHtml(selectedBus.from)} → ${escapeHtml(selectedBus.to)}</div></div><div><div class="label">SEAT</div><div class="value">${seat}</div></div><div><div class="label">DEPARTURE</div><div class="value">${escapeHtml(selectedBus.dep)}</div></div><div><div class="label">TOTAL PAID</div><div class="value">K${selectedBus.price+10}</div></div></div><div class="qr"></div><div class="notice">Booking recorded in BookTravel. Payment and QR scanning will be connected in the production version.</div><button class="bookbtn" onclick="window.print()">Save / Print ticket</button></div>`;window.scrollTo(0,0)}
+function showTicket(id,name,seat){document.getElementById('booking').classList.add('hidden');const t=document.getElementById('ticket');t.classList.remove('hidden');t.innerHTML=`<button class="back" onclick="showHome()">← Book another journey</button><div class="ticket"><div class="brand">BOOKTRAVEL</div><div class="sub">BOOKING CONFIRMED</div><div class="ticketgrid"><div><div class="label">PASSENGER</div><div class="value">${escapeHtml(name)}</div></div><div><div class="label">BOOKING ID</div><div class="value">${escapeHtml(id)}</div></div><div><div class="label">ROUTE</div><div class="value">${escapeHtml(selectedBus.from)} → ${escapeHtml(selectedBus.to)}</div></div><div><div class="label">SEAT</div><div class="value">${seat}</div></div><div><div class="label">DEPARTURE</div><div class="value">${selectedBus.date?escapeHtml(selectedBus.date)+' · ':''}${escapeHtml(selectedBus.dep)}</div></div><div><div class="label">TOTAL DUE</div><div class="value">K${totalOf(selectedBus)}</div></div></div><div class="qr"></div><div class="notice">Booking recorded in BookTravel. Payment and QR scanning will be connected in the production version.</div><button class="bookbtn" onclick="window.print()">Save / Print ticket</button></div>`;window.scrollTo(0,0)}
+function feeOf(b){return Number(b.fee??10)}
+function totalOf(b){return Number(b.price)+feeOf(b)}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
-document.getElementById('date').value=new Date().toISOString().slice(0,10);searchBuses();
+document.getElementById('date').value=new Date().toLocaleDateString('en-CA');searchBuses();
 </script>
 </body>
 </html>
