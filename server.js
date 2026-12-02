@@ -88,7 +88,7 @@ function createServer(cfg) {
   const server = http.createServer(async (req, res) => {
     try {
       const p = new URL(req.url, 'http://x').pathname, m = req.method, authed = !!session(req);
-      const need = () => { if (!authed) throw fail(401, 'Please log in.'); };
+      const need = () => { if (!authed) throw fail(401, 'Please log in.'); };if (req.headers['cf-connecting-ip']) req.headers['x-forwarded-for'] = req.headers['cf-connecting-ip'];
 
       if (m === 'GET') {
         if (p === '/' || p === '/passenger.html') return page(res, 'passenger.html');
